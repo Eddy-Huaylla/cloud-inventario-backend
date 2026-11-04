@@ -1,0 +1,14 @@
+{
+	"mssql.connections": [
+		{
+			"server": "db,1433",
+			"database": "BD_INVENTARIO_UPN",
+			"authenticationType": "SqlLogin",
+			"user": "sa",
+			"password": "",
+			"savePassword": true,
+			"trustServerCertificate": true,
+			"profileName": "UPN Inventario DB (Docker)"
+		}
+	]
+}

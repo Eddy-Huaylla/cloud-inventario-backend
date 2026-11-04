@@ -1,0 +1,66 @@
+name: upn-inventario2-backend-devcontainer
+
+services:
+  app:
+    container_name: upn-inventario2-backend-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: tail -F anything
+    user: web
+    working_dir: /home/web/sites/cloud/UPN-INVENTARIO2-BACKEND
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://0.0.0.0:5000
+      - ConnectionStrings__CadenaSQL=Server=db,1433;Database=BD_INVENTARIO_UPN;User Id=sa;Password=UpnInventario2026!;TrustServerCertificate=True;Encrypt=False;
+    volumes:
+      - ..:/home/web/sites/cloud/UPN-INVENTARIO2-BACKEND
+      - ~/.ssh:/home/web/.ssh:ro
+      - ~/.gnupg:/home/web/.gnupg
+      - vscode-server:/home/web/.vscode-server
+      - nuget-cache:/home/web/.nuget
+    ports:
+      - 5000:5000
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: upn-inventario2-backend-db
+    restart: unless-stopped
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=UpnInventario2026!
+      - MSSQL_PID=Developer
+      - MSSQL_MEMORY_LIMIT_MB=800
+    mem_limit: 1024m
+    ports:
+      - 1433:1433
+    volumes:
+      - mssql-data:/var/opt/mssql
+      - ../database:/database:ro
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P 'UpnInventario2026!' -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: upn-inventario2-backend-db-init
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ../database:/database:ro
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        /opt/mssql-tools18/bin/sqlcmd -C -S db -U sa -P 'UpnInventario2026!' -i /database/01_schema_and_seed.sql
+        echo "Base de datos BD_INVENTARIO_UPN inicializada correctamente."
+
+volumes:
+  vscode-server:
+  nuget-cache:
+  mssql-data:
