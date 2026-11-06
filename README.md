@@ -39,7 +39,8 @@ UPN-INVENTARIO2-BACKEND/
 ├── database/
 │   └── 01_schema_and_seed.sql          # Creación de BD_INVENTARIO_UPN, 6 tablas, 11 SPs y datos semilla
 ├── docs/
-│   └── DEVELOPMENT.md                  # Guía detallada de instalación, Docker, WSL y troubleshooting
+│   ├── DEVELOPMENT.md                  # Guía detallada de instalación, Docker, WSL y troubleshooting
+│   └── INFRASTRUCTURE.md               # Arquitectura en Azure, red interna VNet, servicios y costos
 ├── WebApiUpnInventario/
 │   ├── Controllers/
 │   │   ├── CombosController.cs         # GET /api/Combos/ListarTipo, ListarUnidad, ListarArea, ListarUsuario
@@ -99,4 +100,8 @@ make dev
   * **Usuario:** `sa`
   * **Contraseña:** `UpnInventario2026!`
 
-📖 **¿Primera vez configurando el proyecto?** Revisa la **[Guía Completa de Desarrollo y Docker (`docs/DEVELOPMENT.md`)](./docs/DEVELOPMENT.md)** para ver los requisitos previos, cómo explorar las tablas de SQL Server con un clic, mapeo de volúmenes y solución de problemas.
+📖 **Documentación Técnica Adicional:**
+* **[Guía de Desarrollo y Docker (`docs/DEVELOPMENT.md`)](./docs/DEVELOPMENT.md):** Requisitos previos, exploración de tablas SQL Server con un clic, mapeo de volúmenes y solución de problemas.
+* **[Arquitectura de Infraestructura en Azure (`docs/INFRASTRUCTURE.md`)](./docs/INFRASTRUCTURE.md):** Diagrama PaaS + Red Interna (`VNet`), catálogo de servicios en Azure, análisis de costos/facturación y guía de despliegue.
+* **[Guía de Contribución y Releases (`CONTRIBUTING.md`)](./CONTRIBUTING.md):** Flujo de ramas GitFlow, despliegue con Tags `*.*.*`, manejo de secretos y estilo de commits.
+* **[Historial de Cambios (`CHANGELOG.md`)](./CHANGELOG.md):** Registro formal de versiones y cambios del proyecto bajo *Keep a Changelog*.
